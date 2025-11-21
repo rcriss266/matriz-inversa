@@ -1,38 +1,45 @@
+import java.io.File;
+import java.util.Scanner;
+
 public class MatrizInversa {
 
     public static void main(String[] args) {
-
-     
-        double[][] A = {
-            {2, 1},
-            {5, 3}
-        };
-
-        
-        double det = (A[0][0] * A[1][1]) - (A[0][1] * A[1][0]);
-
-        if (det == 0) {
-            System.out.println("La matriz no tiene inversa ");
-            return;
-        }
-
-        
-        double[][] inv = new double[2][2];
-
-        inv[0][0] =  A[1][1] / det;
-        inv[0][1] = -A[0][1] / det;
-        inv[1][0] = -A[1][0] / det;
-        inv[1][1] =  A[0][0] / det;
-
-        
-        System.out.println("La matriz inversa es:");
-
-        for (int i = 0; i < 2; i++) {
-            System.out.print("[ ");
-            for (int j = 0; j < 2; j++) {
-                System.out.print(inv[i][j] + " ");
+        try {
+            Scanner sc = new Scanner(new File("entrada.txt"));
+            int n = sc.nextInt();
+            if (n != 2) {
+                System.out.println("Este código solo funciona para matrices 2x2");
+                return;
             }
-            System.out.println("]");
+
+            double a = sc.nextDouble();
+            double b = sc.nextDouble();
+            double c = sc.nextDouble();
+            double d = sc.nextDouble();
+
+            double det = a*d - b*c;
+            if (det == 0) {
+                System.out.println("La matriz no tiene inversa (determinante cero)");
+                return;
+            }
+
+            double[][] inversa = {
+                { d/det, -b/det },
+                { -c/det, a/det }
+            };
+
+            System.out.println("Matriz inversa:");
+            for (int i=0; i<2; i++) {
+                for (int j=0; j<2; j++) {
+                    System.out.printf("%8.3f ", inversa[i][j]);
+                }
+                System.out.println();
+            }
+
+        } catch (Exception e) {
+            System.out.println("Error: " + e.getMessage());
         }
     }
 }
+
+
